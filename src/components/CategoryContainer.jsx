@@ -3,14 +3,16 @@ import "./CategoryContainer.css";
 
 function CategoryContainer({ category, products }) {
   return (
-    <div className="category-container">
-      <h3>{category}</h3>
+    <section className="category-container">
+      <div className="category-header">
+        <h3 className="category-title">{category}</h3>
+      </div>
       <div className="products-container">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 

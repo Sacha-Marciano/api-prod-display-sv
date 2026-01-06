@@ -26,25 +26,33 @@ function App() {
     }
   };
 
-const memo =   useEffect(() => {
+  useEffect(() => {
     fetchProducts();
   }, []);
 
   return (
     <>
-      <select
-        value={selectedCategory}
-        onChange={(e) => setSelectedCategory(e.target.value)}
-      >
-        <option value="all">All Categories</option>
-        {categories.map((category, index) => (
-          <option value={category} key={index}>
-            {category}
-          </option>
-        ))}
-      </select>
-      <div>
-        <h2>Categories</h2>
+      <header className="topbar">
+        <h1 className="brand">ShopVerse</h1>
+        <div className="toolbar">
+          <select
+            className="select"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            aria-label="Filter by category"
+          >
+            <option value="all">All Categories</option>
+            {categories.map((category, index) => (
+              <option value={category} key={index}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </div>
+      </header>
+
+      <main className="page">
+        <h2 className="page-heading">Trending Categories</h2>
         <div className="categories-container">
           {categories.map((category, index) => {
             const categoryProducts = products.filter(
@@ -60,7 +68,7 @@ const memo =   useEffect(() => {
             ) : null;
           })}
         </div>
-      </div>
+      </main>
     </>
   );
 }
