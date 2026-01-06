@@ -1,0 +1,10 @@
+.category-container {
+  margin-bottom: 32px;
+}
+
+.products-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: scroll;
+}
+
